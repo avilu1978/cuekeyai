@@ -25,37 +25,43 @@ document.addEventListener('DOMContentLoaded', () => {
 <link rel="canonical" href="https://cuekeyai.app/waitlist/">
 <link rel="icon" type="image/png" href="/images/favicon.png">
 <style>
-:root{--red:#F53C3C;--ink:#111113;--muted:#595960;--line:#e9e9ec}
+:root{--red:#F53C3C;--ink:#111113;--muted:#626267;--line:#e9e9ec;--page:#f4ebdf;--panel:#fff;--warm:#faf7f2;--focus:#bc2832;--shadow:0 12px 42px #1111130a}
 *{box-sizing:border-box}
-body{min-height:100vh;margin:0;display:flex;flex-direction:column;color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Noto Sans TC","Segoe UI",sans-serif}
-.wrap{width:min(100% - 40px,1056px);margin-inline:auto}
-header{border-bottom:1px solid var(--line)}
-nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.logo{display:block;width:clamp(134px,22vw,190px);height:auto}
+body{min-height:100vh;margin:0;display:flex;flex-direction:column;color:var(--ink);background:var(--page);font:16px/1.65 -apple-system,system-ui,"SF Pro Display","Noto Sans TC","Segoe UI",sans-serif}
+.wrap{width:min(calc(100% - 40px),1056px);margin-inline:auto}
+header{background:var(--panel);border-bottom:1px solid var(--line)}
+nav{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:inline-flex;align-items:center;gap:9.6px;text-decoration:none;font-size:26.4px;font-weight:700;line-height:1;white-space:nowrap}
+.brand-mark{display:block;width:36px;height:auto;flex:none;color:var(--red)}
+.brand-wordmark{letter-spacing:-.025em}
 a{color:inherit;text-underline-offset:.2em}
 .home,footer{font-size:.875rem;color:var(--muted)}
-:focus-visible{outline:2px solid #ad2323;outline-offset:4px}
-main{flex:1;display:grid;align-items:center;background:radial-gradient(ellipse at 78% 40%,#ffe8e8,transparent 55%),#f8f8f8}
+:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
+main{flex:1;display:grid;align-items:center}
 .layout{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:clamp(28px,6vw,76px);padding-block:clamp(44px,9vw,104px)}
-.tag{display:inline-block;margin:0;padding:4px 12px;border:1px solid #ffd4d4;border-radius:99px;background:#fff7f7;color:#a22323;font-size:.85rem;font-weight:700}
-h1{margin:18px 0;font-size:clamp(2.25rem,5.4vw,4rem);line-height:1.13;letter-spacing:-.055em}
-h1 span{display:block;color:#c52b2b}
-.lead{max-width:34ch;margin:0;color:var(--muted);font-size:clamp(1rem,2vw,1.2rem)}
-.example{max-width:28rem;margin:24px 0 0;padding:12px 16px;border-left:3px solid var(--red);border-radius:0 12px 12px 0;background:#fff;font-size:.95rem}
-.card{min-width:0;background:#fff;border:1px solid var(--line);border-radius:26px;padding:clamp(18px,4vw,32px);box-shadow:0 24px 60px #2a101011}
+.tag{display:inline-block;margin:0;padding:4px 12px;border:1px solid #f2b8b8;border-radius:99px;background:#fff6f5;color:#a9212d;font-size:.85rem;font-weight:700}
+h1{margin:18px 0;font-size:clamp(2.1rem,5.2vw,2.8rem);line-height:1.25;letter-spacing:-.03em;font-weight:700}
+h1 span{display:block}
+.lead{max-width:34ch;margin:0;color:var(--muted);font-size:clamp(1rem,2vw,1.125rem)}
+.example{max-width:28rem;margin:24px 0 0;padding:12px 16px;border-left:3px solid var(--red);border-radius:0 12px 12px 0;background:var(--warm);font-size:.95rem}
+.card{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,32px);box-shadow:var(--shadow)}
 h2{margin:0;font-size:1.45rem;line-height:1.35}
 .sub,.fine,.fallback{color:var(--muted)}
 .sub{margin:8px 0 16px}
 .fine,.fallback{margin:12px 0 0;font-size:.85rem}
-.embed form{max-width:100%!important}
+.embed .formkit-form[data-uid="147ea46391"]{max-width:100%!important;font-family:inherit!important}
+.embed .formkit-form[data-uid="147ea46391"] .formkit-input{background:var(--warm)!important;color:var(--ink)!important;border:1px solid #b6b6bd!important;border-radius:13px!important;font:inherit!important}
+.embed .formkit-form[data-uid="147ea46391"] .formkit-submit{background:var(--red)!important;color:#fff!important;border-radius:13px!important;font-family:inherit!important;font-weight:700!important}
+.embed .formkit-form[data-uid="147ea46391"] .formkit-input:focus-visible,.embed .formkit-form[data-uid="147ea46391"] .formkit-submit:focus-visible{outline:2px solid var(--focus)!important;outline-offset:3px}
+footer{border-top:1px solid #11111314}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;padding-block:18px}
-@media(max-width:720px){.layout{grid-template-columns:1fr}.example{margin-top:16px}nav{min-height:62px}}
+@media(max-width:720px){.layout{grid-template-columns:1fr}.example{margin-top:16px}nav{min-height:62px}.brand{font-size:23px}.brand-mark{width:32px}}
 </style>
 </head>
 <body>
 <header>
   <nav class="wrap" aria-label="主導覽">
-    <a href="/" aria-label="CueKey AI 首頁"><img class="logo" src="/images/textlogo.png" alt="CueKey AI"></a>
+    <a class="brand" href="/" aria-label="CueKey AI 首頁"><svg class="brand-mark" viewBox="0 0 354 226" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M51 0H303Q354 0 354 51V175Q354 226 303 226H51Q0 226 0 175V51Q0 0 51 0ZM46 42h27v27H46zM94 42h28v27H94zM140 42h28v27h-28zM187 42h28v27h-28zM234 42h29v27h-29zM281 42h29v84h-76v-26h47zM46 100h27v26H46zM94 100h28v26H94zM140 100h28v26h-28zM187 100h28v26h-28zM46 157h169v27H46zM234 157h29v27h-29zM281 157h29v27h-29z"></path></svg><span class="brand-wordmark"><span class="short-cap">C</span>ue<span class="short-cap">K</span>ey <b>AI</b></span></a>
     <a class="home" href="/">回首頁</a>
   </nav>
 </header>
