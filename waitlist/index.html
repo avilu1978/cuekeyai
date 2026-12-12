@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="zh-Hant-TW">
 <head>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const embed = document.querySelector('.embed');
+  const copy = '你已加入 CueKey AI 網頁版候補名單！開放試用時，我們會寄信通知你。';
+  function localizeKitSuccess() {
+    const notice = embed.querySelector('.formkit-alert-success');
+    if (notice?.textContent.trim() && notice.textContent.trim() !== copy) {
+      notice.textContent = copy;
+    }
+  }
+  new MutationObserver(localizeKitSuccess).observe(embed, {
+    childList: true, subtree: true, characterData: true
+  });
+  localizeKitSuccess();
+});
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
