@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="加入 CueKey AI 網頁版候補名單，收到上線與開放試用通知。">
+<title>加入網頁版候補名單｜CueKey AI</title>
+<link rel="canonical" href="https://cuekeyai.app/waitlist/">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<style>
+:root{--red:#F53C3C;--ink:#111113;--muted:#595960;--line:#e9e9ec}
+*{box-sizing:border-box}
+body{min-height:100vh;margin:0;display:flex;flex-direction:column;color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Noto Sans TC","Segoe UI",sans-serif}
+.wrap{width:min(100% - 40px,1056px);margin-inline:auto}
+header{border-bottom:1px solid var(--line)}
+nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:block;width:clamp(134px,22vw,190px);height:auto}
+a{color:inherit;text-underline-offset:.2em}
+.home,footer{font-size:.875rem;color:var(--muted)}
+:focus-visible{outline:2px solid #ad2323;outline-offset:4px}
+main{flex:1;display:grid;align-items:center;background:radial-gradient(ellipse at 78% 40%,#ffe8e8,transparent 55%),#f8f8f8}
+.layout{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:clamp(28px,6vw,76px);padding-block:clamp(44px,9vw,104px)}
+.tag{display:inline-block;margin:0;padding:4px 12px;border:1px solid #ffd4d4;border-radius:99px;background:#fff7f7;color:#a22323;font-size:.85rem;font-weight:700}
+h1{margin:18px 0;font-size:clamp(2.25rem,5.4vw,4rem);line-height:1.13;letter-spacing:-.055em}
+h1 span{display:block;color:#c52b2b}
+.lead{max-width:34ch;margin:0;color:var(--muted);font-size:clamp(1rem,2vw,1.2rem)}
+.example{max-width:28rem;margin:24px 0 0;padding:12px 16px;border-left:3px solid var(--red);border-radius:0 12px 12px 0;background:#fff;font-size:.95rem}
+.card{min-width:0;background:#fff;border:1px solid var(--line);border-radius:26px;padding:clamp(18px,4vw,32px);box-shadow:0 24px 60px #2a101011}
+h2{margin:0;font-size:1.45rem;line-height:1.35}
+.sub,.fine,.fallback{color:var(--muted)}
+.sub{margin:8px 0 16px}
+.fine,.fallback{margin:12px 0 0;font-size:.85rem}
+.embed form{max-width:100%!important}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;padding-block:18px}
+@media(max-width:720px){.layout{grid-template-columns:1fr}.example{margin-top:16px}nav{min-height:62px}}
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="主導覽">
+    <a href="/" aria-label="CueKey AI 首頁"><img class="logo" src="/images/textlogo.png" alt="CueKey AI"></a>
+    <a class="home" href="/">回首頁</a>
+  </nav>
+</header>
+<main>
+  <div class="wrap layout">
+    <section aria-labelledby="headline">
+      <p class="tag">CueKey AI 網頁版</p>
+      <h1 id="headline">不知道怎麼回？<span>先看懂，再回覆。</span></h1>
+      <p class="lead">貼上她的訊息，CueKey 幫你看懂聊天情境、選出回覆目標，再給你最安全、最曖昧、最霸氣三種回法。</p>
+      <p class="example">想接住她的玩笑，還是順勢約她見面？同一句訊息，回法可以很不一樣。</p>
+    </section>
+    <section class="card" aria-labelledby="signup">
+      <h2 id="signup">加入網頁版候補名單</h2>
+      <p class="sub">留下 Email，收到上線與開放試用通知。</p>
+      <div class="embed">
+        <script async data-uid="147ea46391" src="https://cuekey-ai.kit.com/147ea46391/index.js"></script>
+      </div>
+      <p class="fallback" id="form-error" role="status" hidden>表單載入失敗。請重新整理頁面再試一次。</p>
+      <noscript><p class="fallback">請開啟 JavaScript 並重新整理頁面，即可使用報名表單。</p></noscript>
+      <p class="fine">你可以隨時取消訂閱。<a href="/privacy.html">隱私政策</a></p>
+    </section>
+  </div>
+</main>
+<footer><div class="wrap"><span>© 2026 CueKey AI</span><a href="mailto:help@cuekeyai.app">聯絡我們</a></div></footer>
+<script>
+const embed = document.querySelector('.embed');
+const error = document.querySelector('#form-error');
+const timeout = setTimeout(() => { error.hidden = Boolean(embed.querySelector('form')); }, 10000);
+const observer = new MutationObserver(() => {
+  if (!embed.querySelector('form')) return;
+  clearTimeout(timeout);
+  error.hidden = true;
+  observer.disconnect();
+});
+observer.observe(embed, { childList: true, subtree: true });
+if (embed.querySelector('form')) {
+  clearTimeout(timeout);
+  observer.disconnect();
+}
+</script>
+</body>
+</html>
