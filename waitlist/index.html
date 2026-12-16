@@ -32,7 +32,7 @@ try{const saved=localStorage.getItem('cuekey-web-theme');if(saved==='dark'||(sav
   --card:#332e2a;--bubble:#473e37;--input:#38332f;--error:#ffaba0;--focus:#ff807e;--paperMix:rgba(33,30,28,.94);--lift:0 4px 16px #0002;
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--paper);color:var(--ink);font:100%/1.6 var(--body);-webkit-text-size-adjust:100%}
+html,body{margin:0;background:var(--base);color:var(--ink);font:100%/1.6 var(--body);-webkit-text-size-adjust:100%}
 body{min-width:280px;-webkit-font-smoothing:antialiased}
 [hidden]{display:none!important}
 button,a,input,summary{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
@@ -44,7 +44,7 @@ h1,h2,h3,p,figure{margin:0}
 svg{display:block}
 svg.stroke{height:1.28em;width:1.28em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .row{display:flex;align-items:center}
-.page{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--paper) 9%,var(--base) 100%);isolation:isolate}
+.page{min-height:100vh;min-height:100svh;min-height:100dvh;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--paper) 9%,var(--base) 100%);isolation:isolate}
 .wrap{width:min(90.4%,87rem);margin-inline:auto;justify-content:space-between}
 header{position:sticky;top:0;z-index:6;background:var(--paperMix);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 header .wrap{height:clamp(4.75rem,9svh,6.25rem)}
@@ -107,6 +107,9 @@ footer .row .row{gap:1.75rem}
 dialog{border:1px solid var(--line);width:min(92%,30rem);padding:clamp(1.25rem,4vw,2rem);border-radius:1.65rem;color:var(--ink);background:var(--paper);box-shadow:0 20px 90px #22191030;max-height:90svh;overscroll-behavior:contain}
 dialog::backdrop{background:#1e160f57;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
 body:has(dialog[open]){overflow:hidden}
+dialog h2:focus{outline:none}
+dialog :is(button,a,summary):focus-visible{outline:2px solid var(--muted);outline-offset:3px}
+dialog .close:focus-visible{border-radius:50%}
 .dialogHeading{justify-content:space-between;margin-bottom:1.5rem}
 h2{font-size:1.45rem;letter-spacing:.005em}
 .exampleChat{background:var(--soft);border-radius:1.17rem;padding:1.25rem 1rem;display:flex;flex-direction:column;gap:.9rem}
@@ -379,7 +382,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </footer>
 </div>
 <dialog id="demo" aria-labelledby="demoTitle">
-  <div class="row dialogHeading"><h2 id="demoTitle">這句怎麼回？</h2><button class="close" aria-label="關閉示範" autofocus><svg class="stroke" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+  <div class="row dialogHeading"><h2 id="demoTitle" tabindex="-1" autofocus>這句怎麼回？</h2><button class="close" aria-label="關閉示範"><svg class="stroke" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
   <div class="exampleChat" aria-live="polite" aria-atomic="true">
     <p id="ask"></p><p id="answer"></p>
   </div>
@@ -395,7 +398,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </div>
 </dialog>
 <dialog id="faq" aria-labelledby="faqTitle">
-  <div class="row dialogHeading"><h2 id="faqTitle">常見問題</h2><button class="close" aria-label="關閉常見問題" autofocus><svg class="stroke" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+  <div class="row dialogHeading"><h2 id="faqTitle" tabindex="-1" autofocus>常見問題</h2><button class="close" aria-label="關閉常見問題"><svg class="stroke" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
   <details open><summary>CueKey AI 怎麼幫我回訊息？</summary><p>貼上對話或上傳截圖，告訴 CueKey 你想繼續聊、約對方出門，還是想試探一下心意。它會給你三種語氣的回覆，你可以挑一句，再改成自己的說法。</p></details>
   <details><summary>需要下載 App 嗎？</summary><p>網頁版用手機或電腦的瀏覽器就能開啟，不用另外安裝 App。</p></details>
   <details><summary>女生也可以用嗎？</summary><p>當然可以。只要你對某個人有好感，卻卡在下一句，就能用 CueKey 找找靈感。</p></details>
