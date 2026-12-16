@@ -84,8 +84,6 @@ h1 em{color:var(--titleKey);font-style:normal}
 .embed .formkit-form .formkit-alert-success{background:var(--input)!important;border:1px solid var(--line)!important;text-align:center!important;color:var(--ink)!important;box-shadow:var(--lift);font-size:1.04rem!important;padding:1.2rem!important;border-radius:1.1rem!important;line-height:1.6!important;margin:0!important}
 .hint{width:fit-content;max-width:100%;margin-inline:auto;margin-top:.98rem;font-size:.91rem;line-height:1.7;color:var(--muted);letter-spacing:.015em}
 
-.fallback{font-size:.94rem;color:var(--copy)}
-.fallback a{text-decoration:underline}
 .scene{width:min(100%,120rem);aspect-ratio:3/1;position:relative;flex:none;isolation:isolate;margin-top:max(-8.1vw,-9.72rem)}
 .landscape,.landscape:before,.landscape:after{position:absolute;inset:0;pointer-events:none}
 .landscape{opacity:.93;mix-blend-mode:multiply}
@@ -220,20 +218,14 @@ details p{font-size:1rem;color:var(--copy);line-height:1.8;padding:0 0 1.2rem}
 @media(min-width:851px) and (max-width:975px){.send{left:6%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .signup-links{display:flex;justify-content:center;flex-wrap:wrap;align-items:baseline;gap:.14rem;color:var(--muted);font-size:.83rem;line-height:1.8;margin-top:.33rem}.signup-links a{text-decoration:underline;text-underline-offset:.21em}.signup-links a:hover{color:var(--red,#c02027)}@media(max-width:640px){footer .row .row{gap:.75rem}footer .wrap{flex-wrap:wrap;gap:.5rem}.signup-links{font-size:.8rem}}@media(max-width:374px){footer .wrap{flex-direction:column}}@media(min-width:851px) and (max-height:775px){.intro{padding-block:.65rem .52rem}.lead{margin-top:1.2rem}.hint{margin-top:.76rem}}
-.embed .formkit-form[hidden]{display:none!important}
 .embed .formkit-form .formkit-fields{width:100%!important}
 .embed .formkit-form .formkit-submit[data-active]{cursor:wait}
-.embed .formkit-form .formkit-submit[data-active] span{opacity:0!important}
-.embed .formkit-form .formkit-submit[data-active] .formkit-spinner{align-items:center;justify-content:center}
+.embed .formkit-form .formkit-submit[data-active] span{opacity:0}
+.embed .formkit-form .formkit-submit[data-active]::after{content:"送出中…";position:absolute}
 .embed .formkit-form .formkit-alert-success{display:block;overflow-wrap:anywhere}
-.embed .formkit-form .formkit-alert-error li{list-style:none!important}
-.loading,.fallback{display:grid;place-items:center;min-height:4.38rem;padding:.7rem 1rem;border:1px solid var(--line);border-radius:1.25rem;background:var(--input);color:var(--muted);font-size:.96rem}
-.fallback a{text-underline-offset:.18em}
-@media(max-width:640px){
- .embed,.loading,.fallback{min-height:7.53rem}
-}
-@media(prefers-reduced-motion:reduce){.formkit-spinner>div{animation:none!important}}
-
+.embed .formkit-form .formkit-alert-error li{list-style:none}
+.embed .formkit-alert-error a{text-decoration:underline;text-underline-offset:.18em}
+@media(max-width:640px){.embed{min-height:7.53rem}}
 
 </style>
 <!--
@@ -355,10 +347,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <p class="lead"><span>貼上訊息或截圖，讀懂對方的話中話。</span><span>從三種語氣裡，挑一句最像你的回覆。</span></p>
     <div class="enroll" id="signup" tabindex="-1">
       <div class="embed">
-        <p class="loading" id="form-loading" role="status">正在載入報名表單…</p>
-        <script async data-uid="147ea46391" src="https://cuekey-ai.kit.com/147ea46391/index.js"></script>
-        <p class="fallback" id="form-retry" role="alert" hidden><span>表單暫時無法載入。請<a href="./">重新整理</a>或<a href="mailto:help@cuekeyai.app">聯絡我們</a>。</span></p>
-        <noscript><style>#form-loading{display:none}</style><p class="fallback">請開啟 JavaScript 並重新整理頁面，即可使用報名表單。</p></noscript>
+        <form action="https://app.kit.com/forms/10322574/subscriptions" class="seva-form formkit-form" method="post" data-sv-form="10322574" data-uid="147ea46391" data-format="inline" data-version="5" data-options='{"settings":{"after_subscribe":{"action":"message","success_message":"你已加入 CueKey AI 網頁版候補名單！開放試用時，我們會寄信通知你。","redirect_url":""},"modal":{"trigger":"timer","scroll_percentage":null,"timer":5,"devices":"all","show_once_every":15},"recaptcha":{"enabled":false},"return_visitor":{"action":"show","custom_content":""},"slide_in":{"display_in":"bottom_right","trigger":"timer","scroll_percentage":null,"timer":5,"devices":"all","show_once_every":15},"sticky_bar":{"display_in":"top","trigger":"timer","scroll_percentage":null,"timer":5,"devices":"all","show_once_every":15},"powered_by":{"show":false,"url":"https://kit.com/features/forms?utm_campaign=poweredby&amp;utm_content=form&amp;utm_medium=referral&amp;utm_source=dynamic"},"analytics":{"google":null,"fathom":null,"facebook":null,"segment":null,"pinterest":null,"sparkloop":null,"googletagmanager":null}},"features":{"email_typo_suggestion":true},"template":"clare"}'>
+          <div data-style="clean">
+            <ul class="formkit-alert formkit-alert-error" data-element="errors" data-group="alert" id="kit-error" role="alert"></ul>
+            <div class="seva-fields formkit-fields" data-element="fields" data-stacked="false">
+              <div class="formkit-field">
+                <input class="formkit-input" type="email" name="email_address" required inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="輸入你的 Email" aria-label="輸入你的 Email" aria-describedby="kit-error notice">
+              </div>
+              <button type="submit" data-element="submit" class="formkit-submit"><span>加入候補名單</span></button>
+            </div>
+          </div>
+        </form>
       </div>
       <p id="notice" class="hint" aria-live="polite">網頁版開放試用時，我們會寄信通知你。</p><p class="signup-links"><span>限年滿 18 歲者，請先閱讀</span><a href="privacy.html">隱私權政策</a>與<a href="terms.html">服務條款</a></p>
     </div>
@@ -445,47 +444,14 @@ document.querySelectorAll('dialog').forEach(dialog=>{
   (target?.getClientRects().length?target:$('#signup')).focus();
  };
 });
-// Kit owns the submission, challenge and confirmation flow.
-const signup = $('#signup');
-const embed = signup.querySelector('.embed');
-const loadMessage = $('#form-loading');
-const retry = $('#form-retry');
-const notice = $('#notice');
-let slow = false;
-let kitBlocked = false;
-let hadSuccess = false;
-const loadTimer = setTimeout(() => {
-  slow = true;
-  updateForm();
-}, 12000);
-function updateForm() {
-  const form = embed.querySelector('form[data-uid="147ea46391"]');
-  const input = form?.querySelector('input[name="email_address"]');
-  const success = form?.querySelector('.formkit-alert-success');
-  const error = form?.querySelector('.formkit-alert-error');
-  const ready = Boolean((input || success) && !kitBlocked);
-  if (ready) clearTimeout(loadTimer);
-  loadMessage.hidden = ready || slow || kitBlocked;
-  retry.hidden = ready || !(slow || kitBlocked);
-  if (!form) return;
-  if (kitBlocked) { form.hidden = true; return; }
-  if (input) {
-    input.placeholder = '輸入你的 Email';
-    input.setAttribute('aria-label','輸入你的 Email');
-    input.setAttribute('autocomplete','email');
-    input.setAttribute('inputmode','email');
-    input.setAttribute('aria-describedby','notice');
-  }
-  const button = form.querySelector('.formkit-submit > span');
-  if (button && button.textContent !== '加入候補名單') button.textContent = '加入候補名單';
-  if (error) {
-    error.id = 'kit-error';
-    error.setAttribute('role','alert');
-    if (error.textContent.trim() && input) input.setAttribute('aria-describedby','kit-error notice');
-  }
-  if (success?.textContent.trim() && !hadSuccess) {
-    hadSuccess = true;
-    notice.hidden = true;
+// The form is already functional HTML. Kit adds inline feedback and verification when available.
+const form = $('#signup form');
+form.addEventListener('submit', () => $('#kit-error')?.replaceChildren());
+const feedback = new MutationObserver(() => {
+  const success = form.querySelector('.formkit-alert-success');
+  if (success) {
+    feedback.disconnect();
+    $('#notice').hidden = true;
     const message = success.textContent.trim();
     const split = message.indexOf('！');
     if (split >= 0 && split < message.length - 1) {
@@ -496,17 +462,28 @@ function updateForm() {
     success.setAttribute('role','status');
     success.tabIndex = -1;
     success.focus({preventScroll:true});
+    return;
   }
-}
-new MutationObserver(updateForm).observe(embed,{childList:true,subtree:true,characterData:true});
-updateForm();
-window.addEventListener('error',event=>{
-  if(event.target instanceof HTMLScriptElement &&
-    (event.target.dataset.uid==='147ea46391'||event.target.src.startsWith('https://f.convertkit.com/ckjs/'))){
-    kitBlocked=true;
-    updateForm();
+  for (const item of form.querySelectorAll('#kit-error li')) {
+    if (item.querySelector('a') || !/TypeError|NetworkError|fetch|load failed|gateway|unavailable|internal server|^$/i.test(item.textContent.trim())) continue;
+    const contact = document.createElement('a');
+    contact.href = 'mailto:help@cuekeyai.app';
+    contact.textContent = '聯絡我們';
+    item.replaceChildren('暫時無法確認報名結果，請稍後再試或', contact, '。');
   }
-},true);
+});
+feedback.observe(form, {childList:true,subtree:true});
+// Kit needs writable storage. If it or the script is blocked, keep the browser's native POST.
+try {
+  const probe = 'cuekey-kit-storage-probe';
+  localStorage.setItem(probe,'1');
+  localStorage.removeItem(probe);
+  const sdk = document.createElement('script');
+  sdk.async = true;
+  sdk.crossOrigin = 'anonymous';
+  sdk.src = 'https://f.convertkit.com/ckjs/ck.5.js';
+  document.body.appendChild(sdk);
+} catch {}
 
 </script>
 </body>
