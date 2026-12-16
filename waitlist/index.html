@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="zh-Hant-TW" data-theme="light">
+<html lang="zh-Hant-TW" translate="no" class="notranslate" data-theme="light">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fffbf6">
@@ -226,6 +227,10 @@ details p{font-size:1rem;color:var(--copy);line-height:1.8;padding:0 0 1.2rem}
 .embed .formkit-form .formkit-alert-error li{list-style:none}
 .embed .formkit-alert-error a{text-decoration:underline;text-underline-offset:.18em}
 @media(max-width:640px){.embed{min-height:7.53rem}}
+.embed #kit-error button,.kit-step button{text-decoration:underline;text-underline-offset:.2em;font-weight:600;min-height:2.75rem}
+.kit-step iframe{display:block;width:100%;height:min(60svh,28rem);border:0;background:white}
+.kit-step{text-align:center}
+@media(max-width:374px){.embed .formkit-alert-success strong{font-size:.92rem}}
 
 </style>
 <!--
@@ -446,7 +451,6 @@ document.querySelectorAll('dialog').forEach(dialog=>{
 });
 // The form is already functional HTML. Kit adds inline feedback and verification when available.
 const form = $('#signup form');
-form.addEventListener('submit', () => $('#kit-error')?.replaceChildren());
 const feedback = new MutationObserver(() => {
   const success = form.querySelector('.formkit-alert-success');
   if (success) {
@@ -473,7 +477,121 @@ const feedback = new MutationObserver(() => {
   }
 });
 feedback.observe(form, {childList:true,subtree:true});
-// Kit needs writable storage. If it or the script is blocked, keep the browser's native POST.
+
+// Kit handles submit on the form itself. Only an unhandled submit bubbles here.
+// Use the same form and success copy even when the optional script is unavailable.
+const submitButton = form.querySelector('button[type=submit]');
+const email = form.elements.namedItem('email_address');
+const errors = $('#kit-error');
+let pending = false;
+form.addEventListener('submit', event => {
+  if (pending || submitButton.disabled || !submitButton.isConnected) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    return;
+  }
+  errors.replaceChildren();
+}, true);
+
+function showSignupProblem(message, direct=false) {
+  const item = document.createElement('li');
+  item.textContent = message;
+  if (direct) {
+    const retry = document.createElement('button');
+    retry.type = 'button';
+    retry.textContent = '改用 Kit 表單送出';
+    retry.onclick = () => {
+      if (pending || !form.reportValidity()) return;
+      retry.disabled = true;
+      form.submit();
+    };
+    item.append(' ', retry);
+  }
+  errors.replaceChildren(item);
+}
+
+// Only a verified Kit frame can confirm any extra verification or consent step.
+function kitStep(value) {
+  const url = new URL(value);
+  if (!['https://app.kit.com','https://app.convertkit.com'].includes(url.origin) ||
+      url.username || url.password) throw new Error('Invalid Kit verification URL');
+  return new Promise((resolve, reject) => {
+    const dialog = document.createElement('dialog');
+    const frame = document.createElement('iframe');
+    const close = document.createElement('button');
+    dialog.setAttribute('aria-label', '完成報名驗證');
+    dialog.className = 'kit-step';
+    frame.title = 'Kit 報名驗證';
+    frame.src = url.href;
+    close.type = 'button';
+    close.textContent = '取消驗證';
+    close.onclick = () => dialog.close();
+    dialog.append(frame, close);
+    document.body.appendChild(dialog);
+    function confirm(event) {
+      if (event.origin !== url.origin || event.source !== frame.contentWindow ||
+          event.data?.name !== 'ckjs:guard:confirmed') return;
+      resolve(event.data.visitor);
+      dialog.close();
+    }
+    dialog.onclose = () => {
+      window.removeEventListener('message', confirm);
+      dialog.remove();
+      reject(new Error('Verification incomplete'));
+    };
+    window.addEventListener('message', confirm);
+    dialog.showModal();
+  });
+}
+
+$('#signup').addEventListener('submit', async event => {
+  if (event.target !== form || event.defaultPrevented || !window.fetch) return;
+  event.preventDefault();
+  const body = new FormData(form);
+  body.set('host', location.origin + location.pathname);
+  pending = true;
+  email.readOnly = true;
+  submitButton.disabled = true;
+  submitButton.setAttribute('data-active','');
+  submitButton.setAttribute('aria-busy','true');
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 20000);
+  try {
+    const response = await fetch(form.action, {
+      method:'POST', body, headers:{Accept:'application/json'},
+      credentials:'omit', signal:controller.signal
+    });
+    if (!response.ok) throw new Error('Kit unavailable');
+    let result = await response.json();
+    clearTimeout(timeout);
+    if (result.status === 'quarantined') result = await kitStep(result.url);
+    if (result?.status !== 'success') {
+      if (result?.errors?.fields?.includes('email_address')) {
+        showSignupProblem('請確認 Email 地址是否正確，再試一次。');
+      } else {
+        showSignupProblem('報名尚未完成，請稍後再試。', true);
+      }
+      return;
+    }
+    if (result.consent?.enabled) await kitStep(result.consent.url);
+    const confirmation = document.createElement('div');
+    confirmation.className = 'formkit-alert formkit-alert-success';
+    confirmation.textContent = JSON.parse(form.dataset.options).settings.after_subscribe.success_message;
+    form.querySelector('[data-element=fields]').replaceWith(confirmation);
+  } catch {
+    // A failed connection may still have delivered the request. Never retry automatically.
+    showSignupProblem('暫時無法確認報名結果。', true);
+  } finally {
+    clearTimeout(timeout);
+    pending = false;
+    email.readOnly = false;
+    submitButton.disabled = false;
+    submitButton.removeAttribute('aria-busy');
+    submitButton.removeAttribute('data-active');
+  }
+});
+
+// The optional Kit script needs writable storage.
 try {
   const probe = 'cuekey-kit-storage-probe';
   localStorage.setItem(probe,'1');
