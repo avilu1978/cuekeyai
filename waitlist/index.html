@@ -107,9 +107,10 @@ h1 em{color:var(--titleKey);font-style:normal}
 .bubble{position:absolute;z-index:1;display:flex;align-items:center;justify-content:center;gap:.5em;width:max-content;max-width:32%;padding:.7em 1.17em;border-radius:1.2em;font-size:clamp(.95rem,1.28vw,1.3rem);line-height:1.55;letter-spacing:.01em;font-weight:600;box-shadow:0 5px 16px #50321b0e,0 1px 4px #57301a07;transition:translate .2s,box-shadow .2s}
 .bubble:hover{translate:0 -4px;box-shadow:0 6px 18px #50321b18}
 .bubble:after{content:'';position:absolute;top:calc(100% - 2px);width:1.04em;height:.8em;background:inherit;clip-path:polygon(0 0,100% 0,10% 100%)}
-.receive{bottom:78.8%;right:9.7%;color:var(--ink);background:var(--bubble);transform:rotate(2.3deg);border:1px solid var(--line)}
+.bubble{color:var(--ink);background:var(--bubble);border:1px solid var(--line)}
+.receive{bottom:78.8%;right:9.7%;transform:rotate(2.3deg)}
 .receive:after{right:27%;transform:scaleX(-1)}
-.send{bottom:79.8%;left:clamp(5.7%,calc(23% - 12rem),8.5%);color:white;background:var(--action);transform:rotate(-2.7deg)}
+.send{bottom:79.8%;left:clamp(5.7%,calc(23% - 12rem),8.5%);transform:rotate(-2.7deg)}
 .send:after{left:29%}
 .send svg{position:absolute;left:-1.69em;top:-.98em;width:1.49em}
 footer{position:relative;z-index:2;margin-top:max(-3.2vw,-3.84rem)}
