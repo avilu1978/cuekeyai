@@ -43,7 +43,8 @@ try{const saved=localStorage.getItem('cuekey-web-theme');if(saved==='dark'||(sav
   --card:#332e2a;--bubble:#473e37;--input:#38332f;--error:#ffaba0;--focus:#ff807e;--paperMix:rgba(33,30,28,.94);--lift:0 4px 16px #0002;
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--base);color:var(--ink);font:100%/1.6 var(--body);-webkit-text-size-adjust:100%}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:100%/1.6 var(--body);-webkit-text-size-adjust:100%}
+html[data-footer-edge],html[data-footer-edge] body{background-color:var(--base)}
 body{min-width:280px;-webkit-font-smoothing:antialiased}
 [hidden]{display:none!important}
 button,a,input,summary{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
@@ -420,6 +421,26 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <script>
 const $=selector=>document.querySelector(selector);
 const root=document.documentElement;
+// Elastic scrolling exposes the canvas beyond the page gradient.
+function syncPageEdge(){
+ const range=root.scrollHeight-root.clientHeight;
+ root.toggleAttribute('data-footer-edge',window.scrollY>range/2);
+}
+window.addEventListener('scroll',syncPageEdge,{passive:true});
+window.addEventListener('resize',syncPageEdge);
+window.addEventListener('pageshow',syncPageEdge);
+if(window.ResizeObserver)new ResizeObserver(syncPageEdge).observe(document.body);
+// A full-height page can bounce at either edge without changing scrollY.
+function syncPullEdge(delta){
+ if(!delta||root.scrollHeight>root.clientHeight||$('dialog[open]'))return;
+ root.toggleAttribute('data-footer-edge',delta>0);
+}
+window.addEventListener('wheel',e=>{if(!e.ctrlKey)syncPullEdge(e.deltaY)},{passive:true});
+let touchStartY;
+window.addEventListener('touchstart',e=>{touchStartY=e.touches.length===1?e.touches[0].clientY:null},{passive:true});
+window.addEventListener('touchmove',e=>{
+ if(touchStartY!=null&&e.touches.length===1)syncPullEdge(touchStartY-e.touches[0].clientY);
+},{passive:true});
 const themeButton=$('.theme');
 function setTheme(theme){
  root.dataset.theme=theme;
