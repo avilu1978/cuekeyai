@@ -640,5 +640,87 @@ try {
 } catch {}
 
 </script>
+<script>
+// PostHog uses a fresh, in-memory ID per page load. Never read form values or send raw URLs.
+(() => {
+  const optedOut = () => navigator.globalPrivacyControl === true ||
+    [navigator.doNotTrack, window.doNotTrack, navigator.msDoNotTrack].some(v => v === '1' || v === 'yes');
+  if (location.origin !== 'https://cuekeyai.app' || optedOut() || !window.crypto?.randomUUID || !window.fetch) return;
+  const form = document.querySelector('#signup form');
+  const test = location.hash === '#ck-analytics-test';
+  const id = (test ? 'qa-wl-' : 'wl-') + crypto.randomUUID();
+  const tags = new URLSearchParams(location.search);
+  const tag = key => (tags.get('utm_' + key) || '').trim().toLowerCase();
+  const sources = ['instagram','threads','youtube','tiktok','line','facebook','whatsapp','x','alumni','kit','email'];
+  const aliases = {ig:'instagram',yt:'youtube',tt:'tiktok',fb:'facebook',twitter:'x'};
+  const source = tag('source');
+  function referringPlatform() {
+    if (!document.referrer) return 'direct';
+    try {
+      const host = new URL(document.referrer).hostname;
+      for (const [platform, domains] of Object.entries({
+        instagram:['instagram.com'], threads:['threads.com','threads.net'], youtube:['youtube.com','youtu.be'],
+        tiktok:['tiktok.com'], line:['line.me'], facebook:['facebook.com','fb.com'],
+        x:['x.com','twitter.com','t.co'], whatsapp:['whatsapp.com'], google:['google.com','google.com.tw']
+      })) {
+        if (domains.some(domain => host === domain || host.endsWith('.' + domain))) return platform;
+      }
+      if (host === location.hostname) return 'direct';
+    } catch {}
+    return 'other';
+  }
+  const platform = source ? (sources.includes(source) ? source :
+    Object.hasOwn(aliases, source) ? aliases[source] : 'other') : referringPlatform();
+  const props = {
+    distinct_id:id, environment:'waitlist', is_test:test, source:platform,
+    $process_person_profile:false, $geoip_disable:true, $ip:null,
+    $current_url:'https://cuekeyai.app/waitlist/', $host:location.hostname, $pathname:'/waitlist/'
+  };
+  if (source) props.utm_source = platform;
+  if (['organic','social','email','referral'].includes(tag('medium'))) props.utm_medium = tag('medium');
+  if (['first1000','launch','waitlist'].includes(tag('campaign'))) props.utm_campaign = tag('campaign');
+  if (/^(?:s\d{2}_)?(?:ep\d{2}_)?(?:bio|story|reply|slideshow|carousel|reel|video|shorts|post)(?:_\d{1,2})?$/.test(tag('content'))) {
+    props.utm_content = tag('content');
+  }
+  const sent = new Set();
+  const options = {credentials:'omit', referrerPolicy:'no-referrer', redirect:'error'};
+  const config = fetch('/waitlist/assets/analytics.json', options)
+    .then(r => r.ok ? r.json() : null).catch(() => null);
+  function once(name) {
+    if (sent.has(name) || optedOut()) return;
+    sent.add(name);
+    const timestamp = new Date().toISOString();
+    config.then(settings => {
+      if (!settings?.api_token || !settings.api_host || optedOut()) return;
+      const event = test ? 'qa_' + (name === '$pageview' ? 'waitlist_viewed' : name) : name;
+      return fetch(settings.api_host + '/i/v0/e/', {
+        ...options, method:'POST', keepalive:true,
+        body:JSON.stringify({api_key:settings.api_token, event, properties:props, timestamp})
+      });
+    }).catch(() => {});
+  }
+  function start() {
+    once('$pageview');
+    for (const el of document.querySelectorAll('[data-open]')) {
+      el.addEventListener('click', () => {
+        if (el.dataset.open === 'demo') once('waitlist_demo_opened');
+        if (el.dataset.open === 'faq') once('waitlist_faq_opened');
+      });
+    }
+    // Both Kit and our fallback render this message only after any required verification.
+    form.addEventListener('submit', () => {
+      once('waitlist_submitted');
+      const observer = new MutationObserver(() => {
+        if (!form.querySelector('.formkit-alert-success')) return;
+        observer.disconnect();
+        once('waitlist_signup_confirmed');
+      });
+      observer.observe(form, {childList:true, subtree:true});
+    }, {capture:true, once:true});
+  }
+  if (document.prerendering) document.addEventListener('prerenderingchange', start, {once:true});
+  else start();
+})();
+</script>
 </body>
 </html>
