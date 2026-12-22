@@ -251,6 +251,17 @@ details p{font-size:1rem;color:var(--copy);line-height:1.8;padding:0 0 1.2rem}
 .kit-step{text-align:center}
 @media(max-width:374px){.embed .formkit-alert-success strong{font-size:.92rem}}
 
+/* Keep all five footer links accessible on compact screens. */
+footer .row .row{flex-wrap:wrap;justify-content:center;row-gap:.5rem}
+footer .row .row a{white-space:nowrap}
+@media(max-width:760px){
+ footer .wrap{flex-direction:column-reverse;gap:.52rem;align-items:center}
+ footer .row .row{column-gap:clamp(.58rem,2.75vw,1.35rem)}
+}
+@media(max-width:359px){
+ footer .wrap{width:96%}
+ footer .row .row{column-gap:.45rem}
+}
 </style>
 <!--
 Noto Sans TC
@@ -394,7 +405,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </figure>
 </main>
 <footer>
-  <div class="row wrap"><span>© 2026 CueKey AI</span><div class="row"><a href="privacy.html">隱私權政策</a><a href="terms.html">服務條款</a><a href="mailto:help@cuekeyai.app">聯絡我們</a></div></div>
+  <div class="row wrap"><span>© 2026 CueKey AI</span><div class="row"><a href="pricing.html">方案與價格</a><a href="refund.html">退款政策</a><a href="privacy.html">隱私權政策</a><a href="terms.html">服務條款</a><a href="mailto:help@cuekeyai.app">聯絡我們</a></div></div>
 </footer>
 </div>
 <dialog id="demo" aria-labelledby="demoTitle">
