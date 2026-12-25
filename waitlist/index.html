@@ -41,8 +41,11 @@ try{const saved=localStorage.getItem('cuekey-web-theme');if(saved==='dark'||(sav
   --body:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;
 }
 :root[data-theme=dark]{
-  color-scheme:dark;--paper:#211e1c;--base:#302923;--ink:#fffaf2;--copy:#e4dbd2;--muted:#c4b9ad;--titleKey:#ff6764;--hover:#c92329;--line:#fff3e634;--soft:#fff4df10;
-  --card:#332e2a;--bubble:#473e37;--input:#38332f;--error:#ffaba0;--focus:#ff807e;--paperMix:rgba(33,30,28,.94);--lift:0 4px 16px #0002;
+  color-scheme:dark;
+  --paper:#0b1725;--base:#101f30;--ink:#fff5e4;--copy:#d6e0e9;--muted:#b3c2d1;
+  --titleKey:#ff7770;--hover:#c92329;--line:#a0bcd152;--soft:#a5c4df14;
+  --card:#182f46;--bubble:#172f45;--input:#13283d;--error:#ffaaa5;--focus:#f3c385;
+  --amber:#f0c18a;--paperMix:rgba(11,23,37,.95);--lift:0 6px 18px #030c1933,0 1px 3px #030c1922;
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--paper);color:var(--ink);font:100%/1.6 var(--body);-webkit-text-size-adjust:100%}
@@ -104,7 +107,8 @@ h1 em{color:var(--titleKey);font-style:normal}
 .landscape{opacity:.93;mix-blend-mode:multiply}
 .landscape:before,.landscape:after{content:'';background:url('assets/taipei-27a130a9aa.webp') center bottom/100% 100% no-repeat}
 .landscape:after{display:none}
-[data-theme=dark] .landscape{mix-blend-mode:normal;opacity:1}
+[data-theme=dark] .scene{isolation:auto}
+[data-theme=dark] .landscape{mix-blend-mode:screen;filter:contrast(1.38) saturate(1.03);opacity:1}
 [data-theme=dark] .landscape:before,[data-theme=dark] .landscape:after{background-image:url("assets/taipei-night-4776dc2d60.webp")}
 .bubble{position:absolute;z-index:1;display:flex;align-items:center;justify-content:center;gap:.5em;width:max-content;max-width:32%;padding:.7em 1.17em;border-radius:1.2em;font-size:clamp(.95rem,1.28vw,1.3rem);line-height:1.55;letter-spacing:.01em;font-weight:600;box-shadow:0 5px 16px #50321b0e,0 1px 4px #57301a07;transition:translate .2s,box-shadow .2s}
 .bubble:hover{translate:0 -4px;box-shadow:0 6px 18px #50321b18}
@@ -262,6 +266,30 @@ footer .row .row a{white-space:nowrap}
  footer .wrap{width:96%}
  footer .row .row{column-gap:.45rem}
 }
+
+/* Amber window light over the Taipei illustration. */
+[data-theme=dark] .page{
+  background:radial-gradient(ellipse 49% 29% at 50% 67%,#345b817a,transparent),
+             radial-gradient(ellipse 20% 27% at 88% 68%,#ed993417,transparent),
+             linear-gradient(180deg,var(--paper) 10%,#11253a 54%,#0a1727 84%,var(--base) 100%);
+}
+[data-theme=dark] .embed{--line:#69859e}
+[data-theme=dark] .bubble{border-color:#e6b57985;box-shadow:var(--lift)}
+[data-theme=dark] .bubble:hover{border-color:var(--amber)}
+[data-theme=dark] :is(.theme,.signup-links a){color:var(--amber)}
+[data-theme=dark] .signup-links a:hover{color:var(--ink)}
+[data-theme=dark] dialog{background:var(--base);box-shadow:0 24px 90px #030a156e}
+[data-theme=dark] dialog::backdrop{background:#030c19a6}
+[data-theme=dark] .exampleChat{background:var(--paper)}
+[data-theme=dark] .tones button[aria-pressed=true]{background:#102238}
+@media (min-width:641px){
+  [data-theme=dark] .embed .formkit-form .formkit-fields:focus-within{border-color:var(--focus);box-shadow:0 0 0 3px #f3c38528}
+}
+@media (max-width:640px){
+  [data-theme=dark] .embed .formkit-form .formkit-field:focus-within{border-color:var(--focus);box-shadow:0 0 0 3px #f3c38528}
+}
+
+[data-theme=dark] ::selection{background:#395979;color:#fff}
 </style>
 <!--
 Noto Sans TC
@@ -459,7 +487,7 @@ const themeButton=$('.theme');
 function setTheme(theme){
  root.dataset.theme=theme;
  themeButton.setAttribute('aria-label',theme==='dark'?'切換淺色模式':'切換深色模式');
- $('meta[name="theme-color"]').content=theme==='dark'?'#211e1c':'#fffbf6';
+ $('meta[name="theme-color"]').content=theme==='dark'?'#0b1725':'#fffbf6';
 }
 setTheme(root.dataset.theme);
 themeButton.onclick=()=>{
