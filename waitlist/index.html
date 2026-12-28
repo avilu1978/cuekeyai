@@ -693,7 +693,7 @@ try {
   const id = (test ? 'qa-wl-' : 'wl-') + crypto.randomUUID();
   const tags = new URLSearchParams(location.search);
   const tag = key => (tags.get('utm_' + key) || '').trim().toLowerCase();
-  const sources = ['instagram','threads','youtube','tiktok','line','facebook','whatsapp','x','alumni','kit','email'];
+  const sources = ['instagram','threads','youtube','tiktok','line','facebook','dcard','vocus','whatsapp','x','alumni','kit','email'];
   const aliases = {ig:'instagram',yt:'youtube',tt:'tiktok',fb:'facebook',twitter:'x'};
   const source = tag('source');
   function referringPlatform() {
